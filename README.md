@@ -119,9 +119,9 @@ Duplicate a card to add another combination. Update the number in `#program-coun
 The supplied ZPA crest and student photographs are in `assets/images/`. The crest has been masked to a transparent circle. Replace:
 
 - `zpa-logo.png` for the crest
-- Hero background: `gallery-students-group.jpg`, `gallery-classroom.jpg`, `gallery-campus-sign.jpg`, `gallery-physics-practical.jpg` and `gallery-faculty.jpg`. These five mixed photos appear one at a time; slides change every 4 seconds, with a smooth 1-second transition where the current photo exits left and the next slides in from the right. Replace the matching files or update the `hero-bg-slide` list in `index.html`.
+- Hero background: `gallery-students-group.jpg`, `gallery-classroom.jpg`, `gallery-study.jpg`, `gallery-physics-practical.jpg` and `gallery-faculty.jpg`. These five mixed photos appear one at a time; slides change every 4 seconds, with a smooth 1-second transition where the current photo exits left and the next slides in from the right. Replace the matching files or update the `hero-bg-slide` list in `index.html`.
 - `students-academic.jpg` for the About section
-- `gallery-students-group.jpg`, `gallery-classroom.jpg`, `gallery-campus-sign.jpg`, `gallery-science-books.jpg`, `gallery-physics-practical.jpg`, `gallery-computer-lab.jpg`, `gallery-faculty.jpg`, `gallery-study.jpg` and `gallery-physics-students.jpg` for the gallery tiles
+- `gallery-students-group.jpg`, `gallery-classroom.jpg`, `gallery-science-books.jpg`, `gallery-physics-practical.jpg`, `gallery-computer-lab.jpg`, `gallery-faculty.jpg`, `gallery-study.jpg` and `gallery-physics-students.jpg` for the gallery tiles
 - `favicon.png` for the browser icon
 
 Keep the same file names to avoid changing the HTML.
