@@ -122,6 +122,54 @@
   });
 
   /* --------------------------------------------------------------------------
+     Hero background slideshow: one slide at a time, smoothly right to left
+     -------------------------------------------------------------------------- */
+  const heroBg = $('.hero-bg');
+  const heroSlides = $$('.hero-bg-slide', heroBg || document);
+  let currentHeroSlide = Math.max(0, heroSlides.findIndex((slide) => slide.classList.contains('is-active')));
+
+  heroSlides.forEach((slide, index) => slide.classList.toggle('is-active', index === currentHeroSlide));
+
+  if (heroSlides.length > 1) {
+    const slideDuration = 4000;
+    const transitionDuration = reduceMotion ? 350 : 1000;
+    const transitionOptions = { duration: transitionDuration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' };
+    let heroSlideAnimating = false;
+
+    const advanceHeroSlide = async () => {
+      if (heroSlideAnimating || document.hidden || heroSlides.length < 2) return;
+      heroSlideAnimating = true;
+
+      const nextHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
+      const outgoing = heroSlides[currentHeroSlide];
+      const incoming = heroSlides[nextHeroSlide];
+
+      const outgoingAnimation = outgoing.animate(
+        reduceMotion
+          ? [{ opacity: 1 }, { opacity: 0 }]
+          : [{ transform: 'translateX(0)', opacity: 1 }, { transform: 'translateX(-100%)', opacity: 0 }],
+        transitionOptions
+      );
+      const incomingAnimation = incoming.animate(
+        reduceMotion
+          ? [{ opacity: 0 }, { opacity: 1 }]
+          : [{ transform: 'translateX(100%)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }],
+        transitionOptions
+      );
+
+      try { await Promise.all([outgoingAnimation.finished, incomingAnimation.finished]); } catch { /* interrupted */ }
+
+      outgoingAnimation.cancel();
+      incomingAnimation.cancel();
+      heroSlides.forEach((slide, index) => slide.classList.toggle('is-active', index === nextHeroSlide));
+      currentHeroSlide = nextHeroSlide;
+      heroSlideAnimating = false;
+    };
+
+    window.setInterval(advanceHeroSlide, slideDuration);
+  }
+
+  /* --------------------------------------------------------------------------
      Reveal on scroll and counters
      -------------------------------------------------------------------------- */
   const revealElements = $$('.reveal');
@@ -169,66 +217,12 @@
   }
 
   /* --------------------------------------------------------------------------
-     Subject search and category filtering
+     Form Five combinations + combination details
      -------------------------------------------------------------------------- */
-  const programGrid = $('#program-grid');
-  const programCards = $$('.program-card', programGrid || document);
-  const programSearch = $('#program-search');
-  const heroSearch = $('#hero-search');
-  const heroSearchForm = $('#hero-search-form');
-  const clearSearch = $('#clear-program-search');
+  const programCards = $$('.program-card', $('#program-grid') || document);
   const programCount = $('#program-count');
-  const programEmpty = $('#program-empty');
-  const resetFilters = $('#reset-program-filters');
-  const state = { query: '' };
-
-  function applyProgramFilters() {
-    const query = state.query.trim().toLowerCase();
-    let visible = 0;
-
-    programCards.forEach((card) => {
-      const haystack = [
-        card.dataset.keywords || '',
-        card.textContent || '',
-      ].join(' ').toLowerCase();
-      const show = !query || haystack.includes(query);
-      card.hidden = !show;
-      if (show) visible += 1;
-    });
-
-    if (programCount) programCount.textContent = String(visible);
-    if (programEmpty) programEmpty.hidden = visible !== 0;
-    if (clearSearch) clearSearch.classList.toggle('is-visible', Boolean(query));
-  }
-
-  programSearch?.addEventListener('input', () => {
-    state.query = programSearch.value;
-    applyProgramFilters();
-  });
-
-  heroSearchForm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    state.query = heroSearch?.value || '';
-    if (programSearch) programSearch.value = state.query;
-    applyProgramFilters();
-    const academics = document.getElementById('academics');
-    if (academics) scrollToTarget(academics);
-  });
-
-  clearSearch?.addEventListener('click', () => {
-    state.query = '';
-    if (programSearch) programSearch.value = '';
-    applyProgramFilters();
-    programSearch?.focus();
-  });
-
-  resetFilters?.addEventListener('click', () => {
-    state.query = '';
-    if (programSearch) programSearch.value = '';
-    applyProgramFilters();
-  });
-
-  applyProgramFilters();
+  programCards.forEach((card) => { card.hidden = false; });
+  if (programCount) programCount.textContent = String(programCards.length);
 
   /* --------------------------------------------------------------------------
      Dialog management

@@ -8,11 +8,18 @@
       "avatar": "a"
     },
     {
-      "name": "Ms. Z. Ali",
-      "initials": "ZA",
+      "name": "Mr Ali.Ali",
+      "initials": "AA",
       "subject": "Chemistry",
       "description": "Advanced Chemistry · Laboratory skills and safe practice",
       "avatar": "b"
+    },
+    {
+      "name": "Mr Ali.Salum",
+      "initials": "AS",
+      "subject": "Biology",
+      "description": "Biology",
+      "avatar": "a"
     },
     {
       "name": "Mr. M. Juma",
@@ -20,13 +27,6 @@
       "subject": "Mathematics",
       "description": "Advanced Mathematics · Pure maths and statistics",
       "avatar": "c"
-    },
-    {
-      "name": "Ms. S. Omar",
-      "initials": "SO",
-      "subject": "Languages",
-      "description": "Languages & Humanities · Communication and critical reading",
-      "avatar": "d"
     }
   ]
 }

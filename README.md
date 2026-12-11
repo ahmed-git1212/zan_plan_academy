@@ -36,8 +36,8 @@ content/*.json             Editable site content (managed by the admin panel)
 admin/                     Decap CMS admin panel (index.html + config.yml)
 netlify.toml               Netlify publish directory and admin headers
 assets/images/zpa-logo.png ZPA circular crest (transparent)
-assets/images/students-hero.jpg / students-academic.jpg
-assets/images/gallery-*.jpg  Gallery photos (students, classrooms, laboratories, teachers, campus)
+assets/images/students-academic.jpg
+assets/images/gallery-*.jpg  Gallery photos (students, classrooms, laboratories, teachers, campus; hero slideshow uses five mixed gallery photos)
 assets/images/favicon.png
 assets/fonts/              Poppins body font
 ```
@@ -50,8 +50,8 @@ assets/fonts/              Poppins body font
 - Animated stats bar
 - Four core pillars
 - About ZPA split section with Fuoni Migombani location card
-- Four Form Five combinations (PCM, PCB, CBG, PGM) with live search and combination-detail dialogs
-- Campus/learning banner
+- Four Form Five combinations (PCM, PCB, CBG, PGM) with combination-detail dialogs
+- Campus life + facilities section on dark background
 - Faculty/mentor cards
 - Student and parent testimonials
 - News/announcement cards with update dialogs
@@ -112,15 +112,15 @@ The `#program-grid` currently lists the four available Form Five combinations �
 - `data-keywords` — extra search terms (codes, subjects, careers)
 - `data-title`, `data-description`, `data-details`, `data-careers`, `data-combination` — used by the combination dialog
 
-Duplicate a card to add another combination. Update the number in `#program-count` (currently `4`) if you want the starting figure to match; the search script recalculates it whenever a search is active.
+Duplicate a card to add another combination. Update the number in `#program-count` (currently `4`) if you want the starting figure to match; the landing script keeps it synchronized with the rendered combination cards.
 
 ### Images
 
 The supplied ZPA crest and student photographs are in `assets/images/`. The crest has been masked to a transparent circle. Replace:
 
 - `zpa-logo.png` for the crest
-- `students-hero.jpg` for the hero photo. On phones (760px and below) this image is also used as the hero background behind the headline, so the students are visible without scrolling; at wider sizes it shows inside the framed hero card.
-- `students-academic.jpg` for the About and campus sections
+- Hero background: `gallery-students-group.jpg`, `gallery-classroom.jpg`, `gallery-campus-sign.jpg`, `gallery-physics-practical.jpg` and `gallery-faculty.jpg`. These five mixed photos appear one at a time; slides change every 4 seconds, with a smooth 1-second transition where the current photo exits left and the next slides in from the right. Replace the matching files or update the `hero-bg-slide` list in `index.html`.
+- `students-academic.jpg` for the About section
 - `gallery-students-group.jpg`, `gallery-classroom.jpg`, `gallery-campus-sign.jpg`, `gallery-science-books.jpg`, `gallery-physics-practical.jpg`, `gallery-computer-lab.jpg`, `gallery-faculty.jpg`, `gallery-study.jpg` and `gallery-physics-students.jpg` for the gallery tiles
 - `favicon.png` for the browser icon
 

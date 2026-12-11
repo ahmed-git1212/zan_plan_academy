@@ -72,14 +72,18 @@
       </span>
     </button>`;
 
-  const newsCard = (item) => `
+  const newsCard = (item) => {
+    const dateParts = String(item.date || '').trim().split(/\s+/);
+    const noticeDay = dateParts.shift() || '';
+    const noticeMonth = dateParts.join(' ');
+    return `
     <article class="news-card reveal">
       <div class="news-thumb news-thumb-${esc(item.theme || 'a')}">
         ${icon(item.icon || 'graduation')}
         <span>${esc(item.category)}</span>
       </div>
       <div class="news-body">
-        <p class="news-date">${icon('calendar')} ${esc(item.date)}</p>
+        <div class="notice-date"><span class="notice-day">${esc(noticeDay)}</span><span class="notice-month">${esc(noticeMonth)}</span></div>
         <h3>${esc(item.title)}</h3>
         <p>${esc(item.summary)}</p>
         <button class="text-button" type="button" data-open-news
@@ -90,6 +94,7 @@
         </button>
       </div>
     </article>`;
+  };
 
   const facultyCard = (item) => `
     <article class="faculty-card reveal">
