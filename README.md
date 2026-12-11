@@ -87,9 +87,9 @@ The live details are used throughout the site:
 - Email: **zanplan26@gmail.com**
 - Instagram: **https://www.instagram.com/zan_plan_academy/**
 
-The admission enquiry form uses `ADMISSIONS_EMAIL` near the bottom of `assets/app.js` (set to `zanplan26@gmail.com`). It opens the visitor's email app; connect a real backend if you want the form to submit server-side.
+The admission enquiry form lets visitors choose **Email**, **WhatsApp** or **Normal call**. `ADMISSIONS_EMAIL`, `ADMISSIONS_PHONE` and `ADMISSIONS_WHATSAPP` near the bottom of `assets/app.js` provide fallbacks; `assets/content.js` applies `content/settings.json` when available. Email + WhatsApp include a prefilled enquiry; Normal call opens the admissions phone number. Connect a real backend if you want the form to submit server-side.
 
-If the phone number or email changes, update it in the contact cards and footer in `index.html`, plus `ADMISSIONS_EMAIL` in `assets/app.js`.
+If contact details change, update `content/settings.json`, contact cards + footer in `index.html`, and the `ADMISSIONS_*` fallbacks in `assets/app.js`. Relevant keys are `email`, `phone_number`, `whatsapp_number`, `phone_display`, `whatsapp_message`.
 
 ### Developer credit
 
@@ -147,7 +147,7 @@ The admission requirements and steps are in `#admissions-dialog` in `index.html`
 
 ## Notes
 
-- The form currently uses a `mailto:` fallback so the site works without a server. It is not a stored application form yet.
+- The form uses client-side **Email (`mailto:`), WhatsApp (`wa.me`) or Normal call (`tel:`)** so it works without a server. It is not a stored application form yet.
 - Social links point to the official Instagram profile and WhatsApp number.
 - The stats, testimonials and faculty profiles are presentational placeholders and should be replaced with verified ZPA information.
 - No tracking, analytics or external scripts are included.

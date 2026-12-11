@@ -409,11 +409,14 @@
   });
 
   /* --------------------------------------------------------------------------
-     Admission enquiry form (client-side mailto fallback)
+     Admission enquiry form (Email / WhatsApp / Normal call)
      -------------------------------------------------------------------------- */
   const enquiryForm = $('#enquiry-form');
   const enquiryNote = $('#enquiry-note');
-  const ADMISSIONS_EMAIL = (window.ZPA_SETTINGS && window.ZPA_SETTINGS.email) || 'zanplan26@gmail.com';
+  const zpaSettings = window.ZPA_SETTINGS || {};
+  const ADMISSIONS_EMAIL = zpaSettings.email || 'zanplan26@gmail.com';
+  const ADMISSIONS_PHONE = zpaSettings.phone_number || '+255655802650';
+  const ADMISSIONS_WHATSAPP = String(zpaSettings.whatsapp_number || '255655802650').replace(/\D/g, '');
 
   enquiryForm?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -422,6 +425,7 @@
     const contact = String(data.get('contact') || '').trim();
     const stream = String(data.get('stream') || '').trim();
     const message = String(data.get('message') || '').trim();
+    const contactMethod = String(data.get('contactMethod') || 'Email').trim();
 
     if (!name || !contact) {
       if (enquiryNote) {
@@ -436,14 +440,28 @@
       `Name: ${name}`,
       `Contact: ${contact}`,
       `Preferred form or combination: ${stream}`,
+      `Preferred contact method: ${contactMethod}`,
       '',
-      message || 'I would like more information about Form Five admission.',
+      message || 'I would like more information about admission.',
     ].join('\n');
 
-    if (enquiryNote) {
-      enquiryNote.hidden = false;
-      enquiryNote.textContent = 'Your email app should open with the enquiry ready to send. If it does not, please call or visit the admissions office using the contact details on this page.';
+    if (enquiryNote) enquiryNote.hidden = false;
+
+    if (contactMethod === 'WhatsApp') {
+      const whatsappBody = [`Subject: ${subject}`, '', body].join('\n');
+      const whatsappUrl = `https://wa.me/${ADMISSIONS_WHATSAPP}?text=${encodeURIComponent(whatsappBody)}`;
+      if (enquiryNote) enquiryNote.textContent = 'Your WhatsApp app should open with the enquiry ready to send. If it does not, use Email, Normal call or visit the admissions office.';
+      window.open(whatsappUrl, '_blank', 'noopener');
+      return;
     }
+
+    if (contactMethod === 'Call') {
+      if (enquiryNote) enquiryNote.textContent = 'Your phone dialler should open with Zan Plan Academy admissions. You can send your enquiry details by Email or WhatsApp, or visit the campus.';
+      window.location.href = `tel:${ADMISSIONS_PHONE}`;
+      return;
+    }
+
+    if (enquiryNote) enquiryNote.textContent = 'Your email app should open with the enquiry ready to send. If it does not, please call or visit the admissions office using the contact details on this page.';
     window.location.href = `mailto:${ADMISSIONS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 

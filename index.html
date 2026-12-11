@@ -749,11 +749,18 @@
               <option value="Not sure yet">Not sure yet</option>
             </select>
           </label>
+          <label class="field"><span>Preferred contact method</span>
+            <select name="contactMethod">
+              <option value="Email">Email</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Call">Normal call</option>
+            </select>
+          </label>
           <label class="field field-full"><span>Message</span><textarea name="message" rows="3" placeholder="Ask about admission, subjects or a campus visit"></textarea></label>
         </div>
         <p class="form-note" id="enquiry-note" role="status" hidden></p>
-        <button class="button button-brown" type="submit">Prepare enquiry email <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></button>
-        <p class="form-help">This opens your email app with the enquiry ready to send. You can also call the admissions office directly using the contact details on this page.</p>
+        <button class="button button-brown" type="submit">Prepare enquiry <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        <p class="form-help">Choose Email, WhatsApp or Normal call. Email + WhatsApp include your enquiry ready to send; Normal call opens the admissions phone number. You can also visit using the contact details on this page.</p>
       </form>
     </div>
   </dialog>
