@@ -435,7 +435,7 @@
     const body = [
       `Name: ${name}`,
       `Contact: ${contact}`,
-      `Preferred stream: ${stream}`,
+      `Preferred form or combination: ${stream}`,
       '',
       message || 'I would like more information about Form Five admission.',
     ].join('\n');
